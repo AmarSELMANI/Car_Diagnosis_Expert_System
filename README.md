@@ -1,36 +1,42 @@
+# Car Diagnosis Expert System
 
+A desktop expert system that finds a likely car fault from a short series of questions, and shows the rules that led to it.
 
- Overview
-This project is an expert system for car fault diagnosis, developed during my current Master 1 year.  
-It uses rule-based reasoning to infer potential car problems based on user input.
+Built with a forward-chaining inference engine written from scratch: 31 rules, 27 questions, 15 possible faults.
 
----
+## How it works
 
- Features
-- Welcome Screen – introduces the system to the user.  
-- Diagnosis Screen – interactive sequence of yes/no questions. Each answer triggers the next relevant question according to the defined rules.  
-- Result Screen – displays the final **diagnosis**, **possible problem**, and the **rules that were triggered**.
+1. You choose a general symptom (starting, noises, electrical, overheating, smoke, brakes, transmission…).
+2. Each answer becomes a fact and decides which question comes next.
+3. After each answer the engine fires every rule whose conditions hold, until nothing new can be deduced. For example: *engine does not crank* + *headlights dim* → *battery discharged* → **Battery Failure**.
+4. It stops at the first fault found, and lists the rules it used.
 
----
+The knowledge is data, not code: rules are in `engine/rules.json` and questions in `engine/questions.json`.
 
-## Methodology
-- Rules-based inference system (Forward chaining based system): the system evaluates user responses against a predefined knowledge base.  
-- Demonstrates understanding of expert systems, AI logic, and problem-solving workflows.
+## Run it
 
----
+Python 3.11 or later, with Tkinter (included in the Windows and macOS installers).
 
- Technologies
-- Python
-- Tkinter for GUI
-- json
+```bash
+pip install -r requirements.txt
+python app.py
+```
 
----
+## Tests
 
- Academic Context
-- Developed as part of AI coursework, Master 1 AI (M1 – 2026), Computer Science, Saad Dahlab University – Blida 1.
+```bash
+python -m unittest discover tests
+```
 
----
+They answer the questionnaire in every possible way and check that every fault can be reached, that every opening symptom can lead to a diagnosis, and that no rule leads nowhere.
 
- Author
-Mohamed Amar Selmani
-GitHub: [https://github.com/AmarSELMANI](https://github.com/AmarSELMANI)
+## Known limits
+
+- Answers are yes or no: the system has no notion of uncertainty.
+- It gives one fault, the first it can prove, even when several are possible.
+- The rules come from general knowledge for a course project. They don't replace a mechanic.
+
+## Context
+
+AI coursework, Master 1 in Artificial Intelligence (2026), Saad Dahlab University, Blida 1.
+By [Mohamed Amar Selmani](https://amarselmani.github.io).
