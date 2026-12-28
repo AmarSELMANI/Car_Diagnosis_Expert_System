@@ -22,7 +22,7 @@
       {"text": "No, engine does not crank", "fact": {"engine_does_not_crank": true}},
       {"text": "Yes, engine cranks", "fact": {"engine_does_not_crank": false}}
     ],
-    "prerequisite": {"main_symptom": "starting_issues"}
+    "prerequisite": {"main_symptom": ["starting_issues", "abnormal_noises", "electrical_issues"]}
   },
   {
     "id": "headlights_dim",
@@ -94,7 +94,7 @@
       {"text": "Yes", "fact": {"engine_stalls": true}},
       {"text": "No", "fact": {"engine_stalls": false}}
     ],
-    "prerequisite": {"main_symptom": ["performance_loss", "starting_issues"]}
+    "prerequisite": {"main_symptom": ["performance_loss", "starting_issues", "electrical_issues"]}
   },
   {
     "id": "overheating",
@@ -103,7 +103,7 @@
       {"text": "Yes", "fact": {"overheating": true}},
       {"text": "No", "fact": {"overheating": false}}
     ],
-    "prerequisite": {"main_symptom": "overheating"}
+    "prerequisite": {"main_symptom": ["overheating", "smoke_exhaust"]}
   },
   {
     "id": "coolant_low",
@@ -247,6 +247,6 @@
       {"text": "Yes", "fact": {"poor_acceleration": true}},
       {"text": "No", "fact": {"poor_acceleration": false}}
     ],
-    "prerequisite": {"main_symptom": ["performance_loss", "transmission"]}
+    "prerequisite": {"main_symptom": ["performance_loss", "transmission", "abnormal_noises", "smoke_exhaust"]}
   }
 ]

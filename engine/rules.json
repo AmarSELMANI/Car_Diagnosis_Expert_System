@@ -315,5 +315,15 @@
       "exhaust_leak": true
     },
     "description": "Loud exhaust noise AND poor acceleration"
+  },
+  {
+    "id": "R31",
+    "conditions": {
+      "exhaust_leak": true
+    },
+    "conclusion": {
+      "problem": "Exhaust Leak"
+    },
+    "description": "Exhaust leak"
   }
 ]
